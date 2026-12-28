@@ -1,58 +1,56 @@
-DocSpace — walkthrough video (3–5 minutes)
-==========================================
+DocSpace — Walkthrough Video (3–5 Minutes)
 
-VIDEO URL: <paste the link to your recorded walkthrough here>
-(Recording not done yet. Replace this line with the final URL.)
+VIDEO URL: [Paste the final recorded video link here]
 
+Suggested Outline (About 4 Minutes)
 
-Suggested outline (about 4 minutes)
------------------------------------
+0:00 — Problem and Product
+- Introduce DocSpace as a collaborative document workspace for small teams.
+- Briefly introduce the technology stack.
 
-0:00  Problem and product
-      - DocSpace is a collaborative document workspace for small teams.
-      - Stack: Next.js 15 App Router, React, TypeScript strict, Tailwind, Tiptap,
-        PostgreSQL + Prisma, Zod, Vitest.
+0:20 — Sign In
+- Open the login page.
+- Show the seeded demo accounts.
+- Sign in as Alex.
+- Briefly explain authentication and protected access.
 
-0:20  Sign in and authentication
-      - /login: show demo accounts and the password note.
-      - Sign in as Alex with one click (or type the email and password).
-      - Mention: bcrypt hashes, httpOnly cookie, session token stored hashed in the database.
-      - Signed-out visitors to /dashboard or /documents/<id> are redirected to /login.
+0:45 — Dashboard
+- Show My Documents and Shared with me.
+- Demonstrate document search.
+- Point out document ownership and sharing permissions.
 
-0:45  Dashboard
-      - My Documents, Shared with me, Recent in the sidebar.
-      - Search for "roadmap"; show the result count and clear search.
-      - Point out owner, "Edited …", collaborator count and permission badges.
+1:05 — Create and Edit
+- Create a new document.
+- Change its title.
+- Add text and demonstrate headings, bold, and lists.
+- Show the Unsaved changes status.
+- Click Save Changes.
+- Show the saved confirmation.
+- Refresh and verify that saved content persists.
 
-1:05  Create, edit, autosave
-      - New document -> title -> type a paragraph.
-      - Apply H2, bold, bullet list from the toolbar; mention Ctrl/Cmd shortcuts.
-      - Show status change: Unsaved changes -> Saving… -> Saved · time.
-      - Show word and character count. Refresh the page: content and formatting persist.
+1:50 — Import
+- Import a TXT or Markdown file.
+- Open the imported document.
+- Show the imported content in the editor.
 
-1:50  Import
-      - Dashboard -> Import file -> choose a .md file.
-      - Show that headings, bold, lists and quote are preserved as editable formatting.
-      - Show that an unsupported file type shows an error toast. Mention the 1 MB limit.
+2:20 — Sharing
+- Open a document and use Share.
+- Demonstrate Viewer and Editor permissions.
+- Show the shared document from another demo account.
 
-2:20  Sharing and permissions
-      - Open "Welcome to DocSpace" -> Share -> invite sara@docspace.demo as Viewer.
-      - Show the collaborator list, change permission Editor <-> Viewer, remove access, copy link.
-      - Optional: invite the same email again to show the duplicate message.
+2:50 — Second User
+- Sign in as Sara.
+- Open Shared with me.
+- Demonstrate the access available to the shared user.
+- If Editor access is enabled, edit and manually save the document.
 
-2:50  Second user (Sara)
-      - Sign out, sign in as Sara, open Shared with me.
-      - Show badges: "Can edit" and "View only".
-      - Open the viewer document: no toolbar, read-only title, view-only banner.
-      - Open the editor document, add a line, wait for Saved, refresh to show persistence.
+3:30 — Access Control
+- Briefly demonstrate document permissions.
+- Explain that access checks are enforced on the server.
 
-3:30  Access control
-      - Sign in as Jordan and open Alex's private document URL -> access-denied page.
-      - Mention server enforcement: API returns 403 for viewer/stranger edits, 401 when signed out,
-        and the automated tests cover these cases.
+3:50 — Engineering Decisions and Limitations
+- Introduce the architecture and AI workflow documentation.
+- Mention automated tests and production deployment.
+- Explain that real-time co-editing, DOCX import, and version history are not included.
 
-3:50  Tests, build, docs
-      - Brief mention: npm test (25 Vitest integration tests on real PostgreSQL),
-        npm run build, optional Playwright check (38 checks on the production build).
-      - Show README / docs/ARCHITECTURE.md / SUBMISSION.md.
-      - Mention what is not included: real-time co-editing, .docx import, version history.
+End — Thank the reviewer.
