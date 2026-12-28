@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+
+# next
+/.next/
+/out/
+next-env.d.ts
+
+# local databases (embedded postgres data)
+/.pgdata/
+/.pgdata-test/
+/pgdata/
+
+# env
+.env
+.env*.local
+
+# misc
+.DS_Store
+*.tsbuildinfo
+coverage
+npm-debug.log*

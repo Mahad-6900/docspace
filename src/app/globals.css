@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm neutral palette: paper background, white surfaces, charcoal ink, clay accent. */
+    --background: 40 24% 96%;
+    --foreground: 30 10% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 10% 12%;
+
+    --sidebar: 42 22% 94%;
+    --sidebar-foreground: 30 10% 18%;
+
+    --primary: 18 62% 42%;
+    --primary-foreground: 30 40% 98%;
+
+    --secondary: 40 18% 91%;
+    --secondary-foreground: 30 10% 18%;
+
+    --muted: 40 18% 92%;
+    --muted-foreground: 30 6% 42%;
+
+    --accent: 24 70% 95%;
+    --accent-foreground: 18 62% 32%;
+
+    --destructive: 0 66% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 14% 86%;
+    --input: 36 14% 82%;
+    --ring: 18 62% 42%;
+
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background: hsl(24 80% 88%);
+  }
+}
+
+@layer components {
+  /* ---------- Rich text editor (Tiptap / ProseMirror) ---------- */
+  .doc-prose {
+    @apply font-serif text-[17px] leading-[1.75] text-foreground outline-none;
+  }
+
+  .doc-prose > * + * {
+    margin-top: 0.75em;
+  }
+
+  .doc-prose h1 {
+    @apply mt-6 font-sans text-[1.9rem] font-semibold leading-tight tracking-[-0.02em];
+  }
+
+  .doc-prose h2 {
+    @apply mt-6 font-sans text-[1.45rem] font-semibold leading-snug tracking-[-0.015em];
+  }
+
+  .doc-prose h3 {
+    @apply mt-5 font-sans text-[1.15rem] font-semibold leading-snug tracking-[-0.01em];
+  }
+
+  .doc-prose p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-muted-foreground/70;
+  }
+
+  .doc-prose ul {
+    @apply list-disc pl-6;
+  }
+
+  .doc-prose ol {
+    @apply list-decimal pl-6;
+  }
+
+  .doc-prose li {
+    @apply my-0.5;
+  }
+
+  .doc-prose li > p {
+    @apply my-0;
+  }
+
+  .doc-prose blockquote {
+    @apply border-l-2 border-primary/40 pl-4 italic text-muted-foreground;
+  }
+
+  .doc-prose code {
+    @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.86em];
+  }
+
+  .doc-prose pre {
+    @apply overflow-x-auto rounded-lg bg-[#1f1d1a] p-4 font-mono text-[0.88rem] leading-relaxed text-[#f5f1ea];
+  }
+
+  .doc-prose pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .doc-prose hr {
+    @apply my-8 border-t border-border;
+  }
+
+  .doc-prose a {
+    @apply cursor-pointer text-primary underline decoration-primary/40 underline-offset-2;
+  }
+
+  .doc-prose mark {
+    @apply rounded-sm bg-[#fde9b8] px-0.5;
+  }
+}
